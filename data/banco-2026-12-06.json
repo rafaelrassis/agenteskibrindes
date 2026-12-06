@@ -1,0 +1,59 @@
+{
+  "data": "2026-12-06",
+  "fonte": "consulta direta ao banco da loja (views agente_*, Neon SQL Editor)",
+  "observacao": "NÃO é saída do coletor. Veio de consultas manuais feitas antes de SNAPSHOT_TOKEN estar configurado. O snapshot-2026-12-06.json do mesmo dia é anterior a isto e veio de raspagem do site: tem catálogo e preço, e todo o resto null. Em conflito, este arquivo vence.",
+  "vendas": {
+    "pagamento_mock": false,
+    "por_mes": [
+      { "mes": "2026-09", "pedidos": 4, "receita": 270.46 },
+      { "mes": "2026-10", "pedidos": 4, "receita": 303.64 },
+      { "mes": "2026-11", "pedidos": 0, "receita": 0 },
+      { "mes": "2026-12", "pedidos": 0, "receita": 0 }
+    ],
+    "total_pedidos": 8,
+    "total_receita": 574.10,
+    "ticket_medio": 71.76,
+    "janela_30d": { "pedidos": 0, "receita": 0 }
+  },
+  "produtos_que_venderam": [
+    {
+      "nome": "Fotos Imã de geladeira personalizado com tema que você quiser, a partir de R$1,00 a unidade, pedido mínimo 10 unidades",
+      "unidades": 332,
+      "receita": 570.00,
+      "preco_medio_unitario": 1.72,
+      "custo_unitario": null,
+      "margem": null
+    }
+  ],
+  "produtos_sem_venda": 19,
+  "concentracao_receita_pct": 99.3,
+  "funil": {
+    "ativo": true,
+    "medindo_desde": "2026-10-16",
+    "dias_com_evento": 22,
+    "sessoes_30d": 32,
+    "skus_com_visita_30d": 20,
+    "por_mes": [
+      { "mes": "2026-10", "visitas_produto": 31, "dias_ativos": 10 },
+      { "mes": "2026-11", "visitas_produto": 20, "dias_ativos": 11 },
+      { "mes": "2026-12", "visitas_produto": 20, "dias_ativos": 1 }
+    ],
+    "nota": "visitas_produto soma sessões por produto: uma sessão que viu dois produtos conta duas vezes. Serve pra tendência, não pra número absoluto. Outubro mede só a partir do dia 16."
+  },
+  "alertas": [
+    { "severidade": 1, "tipo": "margem_baixa", "produto": "Moletom Canguru Infantil 100% Algodão", "detalhe": "margem 14.3% (custo R$ 29.90), antes da taxa de gateway" },
+    { "severidade": 2, "tipo": "sem_custo", "produto": "ímã personalizado", "detalhe": "nenhum material cadastrado — é o produto que gera 99% da receita" }
+  ],
+  "config_loja": {
+    "funil_ativo": true,
+    "frete_gratis_acima_de": null,
+    "taxa_gateway_pct": null,
+    "nota": "taxa_gateway_pct null: toda margem calculada até aqui está superestimada."
+  },
+  "tecnico": {
+    "robots": true,
+    "sitemap": true,
+    "sitemap_urls": 33,
+    "nota": "Verificado no site em 06/12/2026. O snapshot raspado trazia ambos como null por falha de coleta, não por ausência."
+  }
+}

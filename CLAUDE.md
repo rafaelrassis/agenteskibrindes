@@ -42,7 +42,9 @@ retrato operacional dos últimos 30 dias, protegido por `SNAPSHOT_TOKEN`.
 - Plano do ciclo: `out/plano-YYYY-MM-DD.md`
 - Tarefa/ideia pro backlog (painel → Tarefas): acrescente uma linha em `out/tarefas-propostas.md`, formato `- [<seu nome de agente>] texto da tarefa`. O worker sincroniza cada linha nova pro quadro, coluna Backlog. Não reescreva o arquivo — só acrescente no fim.
 
-**Baseline.** `data/snapshot-2026-12-06.json` nasceu da raspagem do site público, antes de `/api/snapshot` existir: tem catálogo e preço, mas estoque, custo, tráfego e vendas estão todos `null`. Não compare número de venda contra ele. O primeiro snapshot vindo da API é o baseline de verdade.
+**Baseline.** `data/banco-2026-12-06.json` é o retrato real, tirado do banco da loja. `data/snapshot-2026-12-06.json`, do mesmo dia, veio de raspagem e tem venda, custo, estoque e tráfego todos `null` — em conflito, o do banco vence. O primeiro snapshot vindo de `scripts/coletar.mjs` substitui os dois.
+
+**O negócio, pelos números (06/12/2026).** 8 pedidos reais na história da loja, R$ 574,10, set–out; zero em nov e dez. **99,3% da receita vem de um SKU, o ímã personalizado** (332 un, R$ 570,00) — e é o único produto sem custo cadastrado. Os outros 19 venderam zero em três meses. Tráfego: 32 sessões em 30 dias, medindo desde 16/10. 332 unidades não vieram de vitrine: vieram de contato direto. Trate a loja como caixa registradora de uma operação de ímã em volume, não como canal de aquisição de brindes variados — e leia `out/gerente-2026-12-06.md` antes de propor qualquer coisa.
 
 Commite snapshots. O histórico versionado é o ativo mais valioso deste repo.
 

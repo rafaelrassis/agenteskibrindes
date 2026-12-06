@@ -16,3 +16,9 @@
 - [marketing] Pedir ao vendas: quais roupas aceitam personalização (nome/logo/foto) e se o ímã é vendido por unidade (mín. 10) ou pacote
 - [marketing] Criar página de orçamento B2B e anúncios B2B separados para ímã e camiseta personalizada
 - [gerente] Coletor: marcar nome_suspeito também por slug (teste, ffdsfd, te, rafa) e coletar preço/sitemap/robots, hoje todos null
+- [gerente] Rafael cadastrar o custo de material do ímã personalizado no /admin — único produto que vende (99% da receita) e único sem custo; bloqueia toda decisão de preço
+- [gerente] Rafael preencher taxaGatewayPct em /admin/configuracoes — enquanto null, toda margem do painel está superestimada
+- [gerente] Rafael identificar quem comprou os 332 ímãs e por qual canal chegou — não está no banco e é o que explica set/out terem vendido e nov/dez não
+- [gerente] Decidir o que fazer com os 19 produtos que nunca venderam (vestuário): plano de venda ou despublicar; hoje só poluem catálogo e alertas
+- [gerente] Search Console: só a verificação do domínio continua pendente — sitemap.xml (33 URLs) e robots.txt já estão corretos no ar
+- [gerente] Revisar out/marketing e out/vendas de 06/12: foram escritos sobre snapshot raspado com venda, custo e tráfego null

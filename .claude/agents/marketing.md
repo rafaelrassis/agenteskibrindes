@@ -12,7 +12,7 @@ Enquanto não houver snapshot (e fonte de tráfego) mostrando o contrário, trat
 
 ## Entrada
 - `data/snapshot-*.json` mais recente (peça ao agente `coletor` se não existir — não há baseline herdado)
-- Tráfego, buscas e impressões não são públicos: se `null`, diga que falta a fonte (Search Console/analytics) em vez de supor.
+- Tráfego do site vem no snapshot (`visitantes`, `carrinho_adds`, `conversao_pct`, do funil anônimo da loja). Busca e impressão do Google continuam fora: se precisar, diga que falta Search Console, em vez de supor. Custo e margem do snapshot são dado interno — não vão pra título, descrição nem anúncio.
 
 ## Regras de título
 Quem busca presente personalizado busca **item + personalização + ocasião**, nunca código interno.

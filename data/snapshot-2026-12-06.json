@@ -1,0 +1,344 @@
+{
+  "data": "2026-12-06",
+  "fonte": "https://www.leokibrindes.com.br",
+  "loja": {
+    "produtos_total": 20,
+    "categorias_total": 10,
+    "vendas_totais": null,
+    "visitantes_dia": null,
+    "conversao": null
+  },
+  "contato": {
+    "whatsapp": "(11) 97815-0707",
+    "email": "leokibrindes@gmail.com",
+    "pagina_orcamento": null
+  },
+  "tecnico": {
+    "sitemap": null,
+    "robots": null
+  },
+  "categorias": [
+    {
+      "slug": "calca-legging-cotton",
+      "produtos": 4
+    },
+    {
+      "slug": "camisetas",
+      "produtos": 5
+    },
+    {
+      "slug": "canecas",
+      "produtos": 0
+    },
+    {
+      "slug": "conjuntos",
+      "produtos": 0
+    },
+    {
+      "slug": "dtf",
+      "produtos": 1
+    },
+    {
+      "slug": "moletons",
+      "produtos": 2
+    },
+    {
+      "slug": "personalizados",
+      "produtos": 2
+    },
+    {
+      "slug": "regatas",
+      "produtos": 2
+    },
+    {
+      "slug": "short",
+      "produtos": 4
+    },
+    {
+      "slug": "imas",
+      "produtos": 0
+    }
+  ],
+  "produtos": [
+    {
+      "nome": "Calça De Moletom",
+      "slug": "calca-de-moletom-mut4j0je",
+      "url": "https://www.leokibrindes.com.br/produto/calca-de-moletom-mut4j0je",
+      "categoria": "calca-legging-cotton",
+      "preco": null,
+      "preco_original": null,
+      "desconto_pct": null,
+      "personalizavel": null,
+      "minimo_unidades": null,
+      "descricao_chars": null,
+      "imagens": null,
+      "nome_suspeito": false
+    },
+    {
+      "nome": "Calça Legging Cotton",
+      "slug": "calca-legging-cotton-mu0dv0gu",
+      "url": "https://www.leokibrindes.com.br/produto/calca-legging-cotton-mu0dv0gu",
+      "categoria": "calca-legging-cotton",
+      "preco": null,
+      "preco_original": null,
+      "desconto_pct": null,
+      "personalizavel": null,
+      "minimo_unidades": null,
+      "descricao_chars": null,
+      "imagens": null,
+      "nome_suspeito": false
+    },
+    {
+      "nome": "Calça Tactel Lisa",
+      "slug": "calca-tactel-lisa-mut4jolg",
+      "url": "https://www.leokibrindes.com.br/produto/calca-tactel-lisa-mut4jolg",
+      "categoria": "calca-legging-cotton",
+      "preco": null,
+      "preco_original": null,
+      "desconto_pct": null,
+      "personalizavel": null,
+      "minimo_unidades": null,
+      "descricao_chars": null,
+      "imagens": null,
+      "nome_suspeito": false
+    },
+    {
+      "nome": "Calça de Moletom Infantil",
+      "slug": "calca-de-moletom-infantil-mut4jrhf",
+      "url": "https://www.leokibrindes.com.br/produto/calca-de-moletom-infantil-mut4jrhf",
+      "categoria": "calca-legging-cotton",
+      "preco": null,
+      "preco_original": null,
+      "desconto_pct": null,
+      "personalizavel": null,
+      "minimo_unidades": null,
+      "descricao_chars": null,
+      "imagens": null,
+      "nome_suspeito": false
+    },
+    {
+      "nome": "Camiseta 26.1 Premium 100% Algodão",
+      "slug": "camiseta-basica-01",
+      "url": "https://www.leokibrindes.com.br/produto/camiseta-basica-01",
+      "categoria": "camisetas",
+      "preco": null,
+      "preco_original": null,
+      "desconto_pct": null,
+      "personalizavel": null,
+      "minimo_unidades": null,
+      "descricao_chars": null,
+      "imagens": null,
+      "nome_suspeito": false
+    },
+    {
+      "nome": "Camiseta 30.1 Básica",
+      "slug": "camiseta-30-1-basica-mut4jt2l",
+      "url": "https://www.leokibrindes.com.br/produto/camiseta-30-1-basica-mut4jt2l",
+      "categoria": "camisetas",
+      "preco": null,
+      "preco_original": null,
+      "desconto_pct": null,
+      "personalizavel": null,
+      "minimo_unidades": null,
+      "descricao_chars": null,
+      "imagens": null,
+      "nome_suspeito": false
+    },
+    {
+      "nome": "Camiseta Infantil 26.1 Algodão – Unissex",
+      "slug": "camiseta-infantil-26-1-algodao-unissex-mtl047g4",
+      "url": "https://www.leokibrindes.com.br/produto/camiseta-infantil-26-1-algodao-unissex-mtl047g4",
+      "categoria": "camisetas",
+      "preco": null,
+      "preco_original": null,
+      "desconto_pct": null,
+      "personalizavel": null,
+      "minimo_unidades": null,
+      "descricao_chars": null,
+      "imagens": null,
+      "nome_suspeito": false
+    },
+    {
+      "nome": "Camiseta Oversized 100% Algodão",
+      "slug": "camiseta-oversized-100-algodao-mu4gyost",
+      "url": "https://www.leokibrindes.com.br/produto/camiseta-oversized-100-algodao-mu4gyost",
+      "categoria": "camisetas",
+      "preco": null,
+      "preco_original": null,
+      "desconto_pct": null,
+      "personalizavel": null,
+      "minimo_unidades": null,
+      "descricao_chars": null,
+      "imagens": null,
+      "nome_suspeito": false
+    },
+    {
+      "nome": "Camiseta Plus Size 100% Algodão",
+      "slug": "camiseta-plus-size-mu238kis",
+      "url": "https://www.leokibrindes.com.br/produto/camiseta-plus-size-mu238kis",
+      "categoria": "camisetas",
+      "preco": null,
+      "preco_original": null,
+      "desconto_pct": null,
+      "personalizavel": null,
+      "minimo_unidades": null,
+      "descricao_chars": null,
+      "imagens": null,
+      "nome_suspeito": false
+    },
+    {
+      "nome": "1 Metro de DTF",
+      "slug": "1-metro-de-dtf-mu08rs7w",
+      "url": "https://www.leokibrindes.com.br/produto/1-metro-de-dtf-mu08rs7w",
+      "categoria": "dtf",
+      "preco": null,
+      "preco_original": null,
+      "desconto_pct": null,
+      "personalizavel": null,
+      "minimo_unidades": null,
+      "descricao_chars": null,
+      "imagens": null,
+      "nome_suspeito": false
+    },
+    {
+      "nome": "Moletom Canguru adulto com Capuz 100% Algodão – Linha Premium",
+      "slug": "ffdsfd-mt6dms9t",
+      "url": "https://www.leokibrindes.com.br/produto/ffdsfd-mt6dms9t",
+      "categoria": "moletons",
+      "preco": null,
+      "preco_original": null,
+      "desconto_pct": null,
+      "personalizavel": null,
+      "minimo_unidades": null,
+      "descricao_chars": null,
+      "imagens": null,
+      "nome_suspeito": false
+    },
+    {
+      "nome": "Moletom Canguru Infantil 100% Algodão",
+      "slug": "te-mt6dmc5a",
+      "url": "https://www.leokibrindes.com.br/produto/te-mt6dmc5a",
+      "categoria": "moletons",
+      "preco": null,
+      "preco_original": null,
+      "desconto_pct": null,
+      "personalizavel": null,
+      "minimo_unidades": null,
+      "descricao_chars": null,
+      "imagens": null,
+      "nome_suspeito": false
+    },
+    {
+      "nome": "Camisetas personalizadas com o tema que você quiser",
+      "slug": "camisetas-personalizadas-com-o-tema-que-voce-quiser-muw31kth",
+      "url": "https://www.leokibrindes.com.br/produto/camisetas-personalizadas-com-o-tema-que-voce-quiser-muw31kth",
+      "categoria": "personalizados",
+      "preco": null,
+      "preco_original": null,
+      "desconto_pct": null,
+      "personalizavel": null,
+      "minimo_unidades": null,
+      "descricao_chars": null,
+      "imagens": null,
+      "nome_suspeito": false
+    },
+    {
+      "nome": "Imã de geladeira personalizado com tema que você quiser, a partir de R$1,00 a unidade, pedido mínimo 10 unidades",
+      "slug": "rafa-mt6eu47r",
+      "url": "https://www.leokibrindes.com.br/produto/rafa-mt6eu47r",
+      "categoria": "personalizados",
+      "preco": null,
+      "preco_original": null,
+      "desconto_pct": null,
+      "personalizavel": true,
+      "minimo_unidades": 10,
+      "descricao_chars": null,
+      "imagens": null,
+      "nome_suspeito": false
+    },
+    {
+      "nome": "Regata Cotton Feminina",
+      "slug": "regata-cotton-feminina-mu0bhvh4",
+      "url": "https://www.leokibrindes.com.br/produto/regata-cotton-feminina-mu0bhvh4",
+      "categoria": "regatas",
+      "preco": null,
+      "preco_original": null,
+      "desconto_pct": null,
+      "personalizavel": null,
+      "minimo_unidades": null,
+      "descricao_chars": null,
+      "imagens": null,
+      "nome_suspeito": false
+    },
+    {
+      "nome": "Regata Machão",
+      "slug": "teste-mtdi36jj",
+      "url": "https://www.leokibrindes.com.br/produto/teste-mtdi36jj",
+      "categoria": "regatas",
+      "preco": null,
+      "preco_original": null,
+      "desconto_pct": null,
+      "personalizavel": null,
+      "minimo_unidades": null,
+      "descricao_chars": null,
+      "imagens": null,
+      "nome_suspeito": false
+    },
+    {
+      "nome": "Bermuda de Moletom",
+      "slug": "bermuda-de-moletom-mut4jjkw",
+      "url": "https://www.leokibrindes.com.br/produto/bermuda-de-moletom-mut4jjkw",
+      "categoria": "short",
+      "preco": null,
+      "preco_original": null,
+      "desconto_pct": null,
+      "personalizavel": null,
+      "minimo_unidades": null,
+      "descricao_chars": null,
+      "imagens": null,
+      "nome_suspeito": false
+    },
+    {
+      "nome": "Short Tactel",
+      "slug": "short-tactel-mut4iytt",
+      "url": "https://www.leokibrindes.com.br/produto/short-tactel-mut4iytt",
+      "categoria": "short",
+      "preco": null,
+      "preco_original": null,
+      "desconto_pct": null,
+      "personalizavel": null,
+      "minimo_unidades": null,
+      "descricao_chars": null,
+      "imagens": null,
+      "nome_suspeito": false
+    },
+    {
+      "nome": "Short de Elastano",
+      "slug": "short-de-elastano-mut4k1c8",
+      "url": "https://www.leokibrindes.com.br/produto/short-de-elastano-mut4k1c8",
+      "categoria": "short",
+      "preco": null,
+      "preco_original": null,
+      "desconto_pct": null,
+      "personalizavel": null,
+      "minimo_unidades": null,
+      "descricao_chars": null,
+      "imagens": null,
+      "nome_suspeito": false
+    },
+    {
+      "nome": "Short de Linho",
+      "slug": "short-de-linho-mut4jn3o",
+      "url": "https://www.leokibrindes.com.br/produto/short-de-linho-mut4jn3o",
+      "categoria": "short",
+      "preco": null,
+      "preco_original": null,
+      "desconto_pct": null,
+      "personalizavel": null,
+      "minimo_unidades": null,
+      "descricao_chars": null,
+      "imagens": null,
+      "nome_suspeito": false
+    }
+  ]
+}

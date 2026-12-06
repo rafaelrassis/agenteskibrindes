@@ -1,6 +1,8 @@
 # Kibrindes — regras do projeto
 
 Loja de brindes e produtos promocionais na Shopee BR. Vendedor: `leokibrindes`.
+Site proprio: https://www.leokibrindes.com.br/ — Shopee: https://s.shopee.com.br/3B6j7Yg0aQ
+(o shortlink ainda nao foi resolvido pro @usuario real da Shopee; o `coletor` resolve na primeira rodada)
 Mistura B2C (lembrancinhas, festa, presente) e B2B (brinde corporativo personalizado).
 
 ## Regras duras

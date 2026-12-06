@@ -1,0 +1,18 @@
+- [vendas] Instrumentar analytics no leokibrindes.com.br (visitas/dia por produto e origem) — pré-requisito para qualquer ação de preço
+- [vendas] Ocultar categorias vazias canecas e conjuntos; decidir se o ímã vai para a categoria imas ou se imas é ocultada
+- [vendas] Rafael confirmar se Regata Machão (slug teste-), Moletom adulto (slug ffdsfd-) e Moletom infantil (slug te-) são produtos reais; despublicar os de teste
+- [vendas] Rafael informar preço, custo unitário, estoque e prazo_preparo de ímã personalizado, camiseta personalizada e DTF
+- [vendas] Rafael informar política de frete e faixas de quantidade B2B já praticadas no WhatsApp
+- [vendas] Rafael confirmar se o "a partir de R$1,00 / mínimo 10" do ímã é o preço praticado hoje
+- [vendas] Coletor: marcar nome_suspeito também quando o slug for de teste (teste, ffdsfd, te, rafa)
+- [vendas] Marketing: avaliar correção dos slugs de teste (muda URL, congela 14 dias)
+- [vendas] Definir fluxo de orçamento B2B (pagina_orcamento é null) com mínimo e faixas, após dados de custo e prazo
+- [marketing] Verificar leokibrindes.com.br no Google Search Console, enviar sitemap.xml e conferir robots.txt
+- [marketing] Ligar analytics no site (GA4 ou Vercel Web Analytics) para medir visitantes/dia por produto
+- [marketing] Aplicar títulos de out/marketing-2026-12-06.md num único dia e registrar a data do ajuste no CLAUDE.md (congelamento 14 dias)
+- [marketing] Trocar slugs ffdsfd-mt6dms9t, te-mt6dmc5a e teste-mtdi36jj com redirecionamento 301 (sem mudar título)
+- [marketing] Confirmar se Regata Machão (slug teste-mtdi36jj) é produto real ou de teste
+- [marketing] Ocultar categorias vazias (canecas, conjuntos, imas) ou mover o ímã para imas
+- [marketing] Pedir ao vendas: quais roupas aceitam personalização (nome/logo/foto) e se o ímã é vendido por unidade (mín. 10) ou pacote
+- [marketing] Criar página de orçamento B2B e anúncios B2B separados para ímã e camiseta personalizada
+- [gerente] Coletor: marcar nome_suspeito também por slug (teste, ffdsfd, te, rafa) e coletar preço/sitemap/robots, hoje todos null

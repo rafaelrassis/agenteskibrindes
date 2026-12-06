@@ -24,10 +24,9 @@ export async function AppShell({
   actions?: ReactNode;
   children: ReactNode;
 }) {
-  const [alerts, heartbeat, cloudSettings] = await Promise.all([
+  const [alerts, heartbeat] = await Promise.all([
     getAlerts(),
     prisma.workerHeartbeat.findUnique({ where: { target: "local" } }),
-    prisma.cloudSettings.findUnique({ where: { id: 1 } }),
   ]);
 
   const workerOnline =
@@ -39,7 +38,6 @@ export async function AppShell({
         alertCount={alerts.items.length}
         workerOnline={workerOnline}
         workerSeen={relativeTime(heartbeat?.lastSeenAt)}
-        cloudEnabled={!!cloudSettings?.coletorCloudEnabled}
       />
 
       <main className="flex min-w-0 flex-[999_1_560px] flex-col gap-5 px-7 pb-16 pt-5">

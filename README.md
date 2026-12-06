@@ -1,11 +1,11 @@
 # kibrindes-dashboard
 
-Painel de controle dos agentes da **Kibrindes** — brindes e produtos promocionais na Shopee BR (vendedor `leokibrindes`). Next.js + Prisma + Postgres, publicado na Vercel.
+Painel de controle dos agentes da **Kibrindes** — presentes e brindes personalizados, vendidos no site próprio https://www.leokibrindes.com.br. Next.js + Prisma + Postgres, publicado na Vercel.
 
 Mostra status dos 4 agentes (`coletor`, `marketing`, `vendas`, `gerente`), último snapshot da loja, relatórios recentes e deixa enfileirar ordens pra eles — manualmente ou por rotina recorrente (tela `/rotinas`). Cada ordem roda em um de dois destinos, escolhido no painel:
 
-- **local** — um worker (`worker/worker.mjs`) rodando na sua máquina puxa a fila, dispara `claude -p` em `~/kibrindes-agents` e sincroniza `out/*.md` e `data/*.json` de volta. Único jeito de rodar o `coletor` (depende do seu Chrome logado na Shopee).
-- **cloud** — uma sessão Claude Code Remote persistente, acordada por um scheduled trigger, processa a ordem sem precisar do seu PC. Só funciona bem para `marketing`, `vendas` e `gerente` (sem navegador); o `coletor` em nuvem ainda falha até existir um fluxo de login da Shopee sem o seu Chrome.
+- **local** — um worker (`worker/worker.mjs`) rodando na sua máquina puxa a fila, dispara `claude -p` em `~/kibrindes-agents` e sincroniza `out/*.md` e `data/*.json` de volta. Roda todos os agentes.
+- **cloud** — uma sessão Claude Code Remote persistente, acordada por um scheduled trigger, processa a ordem sem precisar do seu PC. Serve para todos os agentes: o `coletor` só lê o site público, sem login nem navegador.
 
 Os agentes (`CLAUDE.md`, `.claude/agents/`, `data/`, `worker/`) vivem neste mesmo repositório, na raiz.
 
@@ -44,6 +44,5 @@ npm run dev
 
 Este repo nasceu como cópia do painel da Doma Baby, com os agentes recalibrados pro negócio de brindes. Antes de rodar `gerente`:
 
-1. Confirme o nome do vendedor na Shopee (`leokibrindes` é o palpite — ajuste em `CLAUDE.md`, `.claude/agents/coletor.md` e `.claude/agents/login-check.md` se for outro).
-2. Rode o `coletor` uma vez. O snapshot gerado passa a ser o baseline — não existe baseline herdado da outra loja.
-3. Só então rode o ciclo completo.
+1. Rode o `coletor` uma vez. O snapshot gerado passa a ser o baseline — não existe baseline herdado da outra loja.
+2. Só então rode o ciclo completo.

@@ -1,10 +1,9 @@
 import { prisma } from "@/lib/db";
-import { createOrder, toggleColetorCloud, checkShopeeLogin } from "./actions";
+import { createOrder } from "./actions";
 import { AutoRefresh } from "./auto-refresh";
 import { AppShell } from "./components/AppShell";
 import { StatusPill, StatusDot } from "./components/StatusPill";
 import {
-  Blocker,
   Button,
   Card,
   EmptyState,
@@ -21,17 +20,12 @@ export const dynamic = "force-dynamic";
 const AGENTS = ["coletor", "marketing", "vendas", "gerente"] as const;
 
 export default async function Home() {
-  const [orders, runs, latestSnapshot, reports, cloudSettings, shopeeLoginLocal, loginCheckPendente] =
+  const [orders, runs, latestSnapshot, reports] =
     await Promise.all([
       prisma.order.findMany({ orderBy: { createdAt: "desc" }, take: 15 }),
       prisma.run.findMany({ orderBy: { startedAt: "desc" }, take: 10 }),
       prisma.snapshot.findFirst({ orderBy: { createdAt: "desc" } }),
       prisma.report.findMany({ orderBy: { createdAt: "desc" }, take: 12 }),
-      prisma.cloudSettings.findUnique({ where: { id: 1 } }),
-      prisma.shopeeLogin.findUnique({ where: { target: "local" } }),
-      prisma.order.findFirst({
-        where: { agent: "login-check", status: { in: ["pending", "claimed", "running"] } },
-      }),
     ]);
 
   const lastRunByAgent = Object.fromEntries(
@@ -40,15 +34,6 @@ export default async function Home() {
 
   const snapshotData = latestSnapshot?.data as Record<string, unknown> | undefined;
   const loja = snapshotData?.loja as Record<string, number | null> | undefined;
-  const logistica = snapshotData?.logistica as Record<string, boolean> | undefined;
-  const turboBloqueado = logistica ? !logistica.envio_turbo : null;
-
-  const loginFarol =
-    shopeeLoginLocal?.loggedIn === true
-      ? { dot: "bg-ok", text: "text-ok-fg", label: "Logado" }
-      : shopeeLoginLocal?.loggedIn === false
-        ? { dot: "bg-fail", text: "text-fail-fg", label: "Deslogado" }
-        : { dot: "bg-idle", text: "text-idle-fg", label: shopeeLoginLocal ? "Erro ao checar" : "Nunca checado" };
 
   const subtitle = latestSnapshot ? (
     <>
@@ -76,34 +61,17 @@ export default async function Home() {
     >
       <AutoRefresh />
       <div className="flex flex-col gap-5">
-        {/* 1. bloqueio — o único alerta em área grande */}
-        {turboBloqueado && (
-          <Blocker
-            title="Envio Turbo bloqueado — prioridade máxima"
-            actionHref="/alertas#turbo"
-            actionLabel="Roteiro do chamado"
-          >
-            Sem Turbo a loja fica fora do Frete Grátis, o maior filtro de busca da Shopee.
-          </Blocker>
-        )}
-
         {/* 2. KPIs — número grande, nota que explica o número */}
         <StatRow>
           <Stat label="Vendas totais" value={dash(loja?.vendas_totais)} note="desde a abertura" />
           <Stat
             label="Visitantes/dia"
             value={dash(loja?.visitantes_dia)}
-            note="o gargalo é tráfego"
+            note="precisa de analytics"
             tone="warn"
           />
           <Stat label="Conversão" value={dash(loja?.conversao, (v: number) => `${v}%`)} />
-          <Stat label="Produtos ativos" value={dash(loja?.produtos_ativos)} />
-          <Stat
-            label="Saldo Ads"
-            value={dash(loja?.saldo_ads, (v: number) => `R$ ${v}`)}
-            note="campanhas paradas"
-            tone={loja?.saldo_ads === 0 ? "fail" : "default"}
-          />
+          <Stat label="Produtos no site" value={dash(loja?.produtos_total)} note="catálogo público" />
         </StatRow>
 
         {/* 3. agentes */}
@@ -213,96 +181,6 @@ export default async function Home() {
                 ))}
               </div>
             </Card>
-
-            <Card title="Login Shopee (local)">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="flex items-center gap-2 text-[13px] font-semibold">
-                  <span className={`h-[9px] w-[9px] shrink-0 rounded-full ${loginFarol.dot}`} />
-                  <span className={loginFarol.text}>{loginFarol.label}</span>
-                </span>
-                <span className="num text-[11px] text-ink-faint" title={formatDate(shopeeLoginLocal?.checkedAt) ?? undefined}>
-                  {shopeeLoginLocal ? relativeTime(shopeeLoginLocal.checkedAt) : ""}
-                </span>
-                <span className="flex-1" />
-                <form action={checkShopeeLogin}>
-                  <button
-                    type="submit"
-                    disabled={!!loginCheckPendente}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-control border border-line-strong px-3 text-[13px] text-ink-muted transition-colors hover:border-ink-faint hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    {loginCheckPendente ? "Checando…" : "Checar agora"}
-                  </button>
-                </form>
-              </div>
-              {shopeeLoginLocal?.detail && (
-                <p className="mt-2 text-[12px] text-ink-faint">{shopeeLoginLocal.detail}</p>
-              )}
-              <p className="mt-2 text-[12px] leading-relaxed text-ink-faint">
-                Abre uma ordem só-leitura (<code>login-check</code>) que confere o Chrome do seu PC —
-                não clica nem digita nada. Precisa do worker local online.
-              </p>
-            </Card>
-
-            <Card title="Coletor em nuvem" badge="experimental">
-              <div className="flex flex-col gap-3">
-                <div className="flex flex-wrap items-center gap-3">
-                  <form action={toggleColetorCloud}>
-                    <input
-                      type="hidden"
-                      name="enabled"
-                      value={cloudSettings?.coletorCloudEnabled ? "false" : "true"}
-                    />
-                    <button
-                      type="submit"
-                      role="switch"
-                      aria-checked={!!cloudSettings?.coletorCloudEnabled}
-                      aria-label="Coletor em nuvem"
-                      className={`flex min-h-11 items-center gap-2 rounded-control border px-3 text-[13px] font-semibold transition-colors ${
-                        cloudSettings?.coletorCloudEnabled
-                          ? "border-ok-line bg-ok-bg text-ok-fg"
-                          : "border-line-strong bg-surface text-ink-muted"
-                      }`}
-                    >
-                      {cloudSettings?.coletorCloudEnabled ? "Ligado" : "Desligado"}
-                    </button>
-                  </form>
-                  <span className="text-[13px] text-ink-muted">
-                    Sessão Shopee salva:{" "}
-                    {cloudSettings?.shopeeSessionSavedAt ? (
-                      <span
-                        className="num text-ink"
-                        title={formatDate(cloudSettings.shopeeSessionSavedAt) ?? undefined}
-                      >
-                        {relativeTime(cloudSettings.shopeeSessionSavedAt)}
-                      </span>
-                    ) : (
-                      "nenhuma ainda"
-                    )}
-                  </span>
-                  <a
-                    href="https://seller.shopee.com.br/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-control border border-line-strong px-3 text-[13px] text-ink-muted transition-colors hover:border-ink-faint hover:text-ink"
-                  >
-                    Logar pelo site
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-3.5 w-3.5">
-                      <path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10" />
-                      <path d="M9.5 2H14v4.5M14 2 7.5 8.5" />
-                    </svg>
-                  </a>
-                </div>
-                <Explainer summary="Risco e como renovar a sessão">
-                  Reusa cookies de login da Shopee numa sandbox cloud (sem seu PC). Risco: quem tiver
-                  acesso ao painel/token age como você na Shopee, e a Shopee pode invalidar a sessão
-                  por mudança de IP. Não temos como confirmar daqui se a sessão salva ainda está
-                  válida — só o próprio run do coletor em nuvem mostra isso (sucesso ou tela de
-                  login). Se cair em tela de login, logue no botão acima e rode de novo{" "}
-                  <code>node worker/export-shopee-session.mjs</code> na sua máquina pra atualizar a
-                  sessão.
-                </Explainer>
-              </div>
-            </Card>
           </div>
         </div>
 
@@ -341,10 +219,9 @@ export default async function Home() {
           </form>
           <Explainer summary="Como local, cloud e modelo se comportam">
             <strong className="text-ink">local</strong> — o worker na sua máquina puxa a fila e roda{" "}
-            <code>claude -p</code> em ~/kibrindes-agents (sempre funciona pro <code>coletor</code>).{" "}
+            <code>claude -p</code> em ~/kibrindes-agents.{" "}
             <strong className="text-ink">cloud</strong> — roda numa sessão Claude Code Remote, sem
-            precisar do PC — o <code>coletor</code> só funciona em cloud se &ldquo;Coletor em
-            nuvem&rdquo; estiver ligado acima e houver sessão Shopee salva; senão falha limpo.{" "}
+            precisar do PC. O coletor só lê o site público, então roda nos dois.{" "}
             <strong className="text-ink">modelo</strong> — só vale pra ordens locais, o worker passa
             pro <code>claude -p --model</code>; em cloud ainda não tem quem leia esse campo.
           </Explainer>

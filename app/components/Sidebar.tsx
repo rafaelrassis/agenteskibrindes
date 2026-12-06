@@ -19,12 +19,10 @@ export function Sidebar({
   alertCount,
   workerOnline,
   workerSeen,
-  cloudEnabled,
 }: {
   alertCount: number;
   workerOnline: boolean;
   workerSeen: string | null;
-  cloudEnabled: boolean;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -73,7 +71,7 @@ export function Sidebar({
           </span>
           <span className="min-w-0">
             <span className="block text-sm font-semibold text-ink-strong">Kibrindes</span>
-            <span className="block text-xs text-ink-muted">Shopee BR · leokibrindes</span>
+            <span className="block text-xs text-ink-muted">leokibrindes.com.br</span>
           </span>
         </div>
 
@@ -125,11 +123,6 @@ export function Sidebar({
             <span className={`h-[7px] w-[7px] shrink-0 rounded-full ${workerOnline ? "bg-ok" : "bg-idle"}`} />
             <span className="flex-1 text-[13px] text-ink">Local</span>
             <span className="num text-[11px] text-ink-faint">{workerOnline ? workerSeen : "offline"}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className={`h-[7px] w-[7px] shrink-0 rounded-full ${cloudEnabled ? "bg-ok" : "bg-idle"}`} />
-            <span className="flex-1 text-[13px] text-ink">Cloud</span>
-            <span className="text-[11px] text-ink-faint">{cloudEnabled ? "ligado" : "desligado"}</span>
           </div>
         </div>
 

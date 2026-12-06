@@ -1,6 +1,6 @@
 # Worker do painel Kibrindes
 
-Roda **na sua máquina** (não na Vercel — a Vercel não enxerga seu Chrome logado na Shopee). Puxa a fila de ordens do painel, dispara `claude -p` em `~/kibrindes-agents` e sobe `out/*.md` e `data/*.json` de volta pro painel.
+Roda **na sua máquina** (não na Vercel — a Vercel não roda o `claude` CLI). Puxa a fila de ordens do painel, dispara `claude -p` em `~/kibrindes-agents` e sobe `out/*.md` e `data/*.json` de volta pro painel.
 
 ## Setup
 
@@ -36,4 +36,4 @@ nohup node worker.mjs > worker.log 2>&1 &
 
 ## Aviso de segurança
 
-`CLAUDE_PERMISSION_MODE=acceptEdits` (padrão) deixa o Claude Code aceitar edições de arquivo sozinho, mas ainda deveria barrar ações mais arriscadas. Se você mudar pra `bypassPermissions`, o worker roda os agentes **sem nenhuma confirmação humana** — inclusive o `coletor`, que mexe num navegador logado na sua conta real da Shopee. Só faça isso se confiar 100% nos prompts dos agentes (eles foram calibrados pra não alterar listagem durante o congelamento, mas nada impede um prompt mal formulado de testar os limites). Prefira manter `acceptEdits` ou configurar um allowlist fino em `~/kibrindes-agents/.claude/settings.json`.
+`CLAUDE_PERMISSION_MODE=acceptEdits` (padrão) deixa o Claude Code aceitar edições de arquivo sozinho, mas ainda deveria barrar ações mais arriscadas. Se você mudar pra `bypassPermissions`, o worker roda os agentes **sem nenhuma confirmação humana** — inclusive `vendas` e `marketing`, que têm Bash/Edit. Só faça isso se confiar 100% nos prompts dos agentes (eles foram calibrados pra não alterar listagem durante o congelamento, mas nada impede um prompt mal formulado de testar os limites). Prefira manter `acceptEdits` ou configurar um allowlist fino em `~/kibrindes-agents/.claude/settings.json`.

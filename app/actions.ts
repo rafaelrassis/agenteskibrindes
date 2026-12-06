@@ -39,16 +39,6 @@ export async function logout() {
   redirect("/login");
 }
 
-export async function toggleColetorCloud(formData: FormData) {
-  const enabled = formData.get("enabled") === "true";
-  await prisma.cloudSettings.upsert({
-    where: { id: 1 },
-    create: { id: 1, coletorCloudEnabled: enabled },
-    update: { coletorCloudEnabled: enabled },
-  });
-  revalidatePath("/");
-}
-
 export async function createRoutine(formData: FormData) {
   const agent = String(formData.get("agent") ?? "");
   const prompt = String(formData.get("prompt") ?? "").trim();
@@ -108,20 +98,4 @@ export async function convocarReuniao(formData: FormData) {
     },
   });
   revalidatePath("/reuniao");
-}
-
-export async function checkShopeeLogin() {
-  const jaTemNaFila = await prisma.order.findFirst({
-    where: { agent: "login-check", status: { in: ["pending", "claimed", "running"] } },
-  });
-  if (jaTemNaFila) return;
-
-  await prisma.order.create({
-    data: {
-      agent: "login-check",
-      prompt: "confira se o Chrome está logado no Seller Center da Shopee e reporte pro painel",
-      target: "local",
-    },
-  });
-  revalidatePath("/");
 }

@@ -7,7 +7,7 @@ import { formatDate, relativeTime } from "@/lib/ui";
 export const dynamic = "force-dynamic";
 
 export default async function Alertas() {
-  const { items, failedOrders, semEstoque, penalidades } = await getAlerts();
+  const { items, failedOrders, semEstoque } = await getAlerts();
 
   return (
     <AppShell title="Alertas" subtitle="Kibrindes · o que precisa de você agora">
@@ -15,8 +15,7 @@ export default async function Alertas() {
         {items.length === 0 ? (
           <div className="flex items-center gap-2.5 rounded-card border border-ok-line bg-ok-bg px-[18px] py-4 text-[13px] text-ok-fg">
             <span className="h-2 w-2 shrink-0 rounded-full bg-ok" />
-            Nada pedindo atenção agora. Nenhuma ordem falhou, Envio Turbo liberado (ou sem dado
-            contrário), worker local respondendo.
+            Nada pedindo atenção agora. Nenhuma ordem falhou e o worker local está respondendo.
           </div>
         ) : (
           <section className="flex flex-col gap-3">
@@ -25,7 +24,6 @@ export default async function Alertas() {
               return (
                 <div
                   key={item.id}
-                  id={item.id === "envio-turbo" ? "turbo" : undefined}
                   className={`flex items-start gap-3 rounded-card border px-[18px] py-4 text-[13px] ${
                     critical ? "border-fail-line bg-fail-bg text-fail-fg" : "border-warn-line bg-warn-bg text-warn-fg"
                   }`}
@@ -80,16 +78,6 @@ export default async function Alertas() {
                   {p?.nome ?? "produto sem nome"}
                   {p?.sku ? ` · ${p.sku}` : ""}
                 </li>
-              ))}
-            </ul>
-          </Card>
-        )}
-
-        {penalidades.length > 0 && (
-          <Card title="Penalidades na conta">
-            <ul className="m-0 list-inside list-disc space-y-1 pl-1 text-[13px] text-ink">
-              {penalidades.map((p, i) => (
-                <li key={i}>{String(p)}</li>
               ))}
             </ul>
           </Card>

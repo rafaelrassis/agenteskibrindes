@@ -9,7 +9,5 @@ export async function GET(request: Request) {
   const settings = await prisma.cloudSettings.findUnique({ where: { id: 1 } });
   return NextResponse.json({
     coletorCloudEnabled: settings?.coletorCloudEnabled ?? false,
-    hasSession: !!settings?.shopeeStorageState,
-    sessionSavedAt: settings?.shopeeSessionSavedAt ?? null,
   });
 }

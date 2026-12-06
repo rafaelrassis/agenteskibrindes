@@ -46,7 +46,6 @@ export default async function Reuniao() {
 
   const snapshotData = latestSnapshot?.data as Record<string, any> | undefined;
   const loja = snapshotData?.loja;
-  const logistica = snapshotData?.logistica;
 
   return (
     <AppShell title="Reunião dos agentes" subtitle="Kibrindes · cada um fala, o gerente fecha">
@@ -95,8 +94,8 @@ export default async function Reuniao() {
                 <p className="m-0">Vendas: <span className="num">{dash(loja?.vendas_totais)}</span></p>
                 <p className="m-0">Visitantes/dia: <span className="num">{dash(loja?.visitantes_dia)}</span></p>
                 <p className="m-0">Conversão: <span className="num">{dash(loja?.conversao, (v: number) => `${v}%`)}</span></p>
-                <p className="m-0">Envio Turbo: {logistica?.envio_turbo ? "liberado" : "bloqueado"}</p>
-                <p className="m-0">Frete Grátis: {logistica?.frete_gratis ? "sim" : "não"}</p>
+                <p className="m-0">Produtos no site: <span className="num">{dash(loja?.produtos_total)}</span></p>
+                <p className="m-0">Categorias: <span className="num">{dash(loja?.categorias_total)}</span></p>
                 <p className="num m-0">Data do snapshot: {latestSnapshot.date}</p>
               </div>
             ) : (

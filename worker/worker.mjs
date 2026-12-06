@@ -82,29 +82,17 @@ async function api(path, options = {}) {
   return res.status === 204 ? null : res.json();
 }
 
-// Ferramentas do coletor (ver .claude/agents/coletor.md) que pedem aprovação de uso
-// mesmo com --chrome conectado. Numa sessão não-interativa (-p) ninguém responde esse
-// prompt, então ele é negado por padrão — liberamos só essas, não Bash/bypassPermissions
-// geral, pra não destravar comandos de shell sem confirmação pros outros agentes.
-const AUTO_ALLOWED_TOOLS = [
-  "mcp__claude-in-chrome__navigate",
-  "mcp__claude-in-chrome__get_page_text",
-  "mcp__claude-in-chrome__read_page",
-  "mcp__claude-in-chrome__computer",
-  "mcp__claude-in-chrome__tabs_create_mcp",
-  "mcp__claude-in-chrome__tabs_context_mcp",
-].join(",");
+// Ferramentas de leitura web (coletor, vendas, marketing). Numa sessão não-interativa
+// (-p) ninguém responde o prompt de permissão, então liberamos só essas — não
+// Bash/bypassPermissions geral.
+const AUTO_ALLOWED_TOOLS = ["WebFetch", "WebSearch"].join(",");
 
 function runClaude(prompt, model) {
-  // --chrome: sem isso o Claude in Chrome nunca conecta num `claude -p` disparado
-  // por subprocesso (confirmado por diagnóstico: mcp_servers só traz claude-in-chrome
-  // "connected" quando a flag é passada). O coletor depende disso pra coletar na Shopee.
   const args = [
     "-p",
     prompt,
     "--permission-mode",
     PERMISSION_MODE,
-    "--chrome",
     "--allowedTools",
     AUTO_ALLOWED_TOOLS,
   ];
@@ -117,10 +105,7 @@ function runClaude(prompt, model) {
         cwd: KIBRINDES_DIR,
         maxBuffer: 1024 * 1024 * 10,
         timeout: 1000 * 60 * 20,
-        // sem isso o subprocesso só enxerga o ambiente do SO, nunca o que veio do
-        // worker/.env — e o login-check precisa de DASHBOARD_URL/WORKER_TOKEN pra
-        // conseguir reportar o resultado de volta pro painel.
-        env: { ...process.env, DASHBOARD_URL, WORKER_TOKEN },
+        env: process.env,
       },
       (error, stdout, stderr) => {
         resolve({
@@ -136,33 +121,6 @@ function runClaude(prompt, model) {
 function truncate(text, max = MAX_RESULT_CHARS) {
   if (!text) return text;
   return text.length > max ? `${text.slice(0, max)}\n…(truncado)` : text;
-}
-
-// O agente login-check não tem ferramenta de rede — só termina a resposta com
-// essas duas linhas. Quem reporta pro painel é o worker (aqui), não o subagente;
-// permissão de Bash/curl do subagente não tem como ser liberada de forma confiável.
-async function reportShopeeLogin(output) {
-  const statusMatch = output.match(/SHOPEE_LOGIN:\s*(true|false|null)/i);
-  if (!statusMatch) {
-    console.error("[login-check] não encontrou SHOPEE_LOGIN na saída do agente");
-    return;
-  }
-  const detailMatch = output.match(/DETAIL:\s*(.+)/i);
-  const raw = statusMatch[1].toLowerCase();
-  const loggedIn = raw === "true" ? true : raw === "false" ? false : null;
-  try {
-    await api(`/api/worker/shopee-login`, {
-      method: "POST",
-      body: JSON.stringify({
-        target: "local",
-        loggedIn,
-        detail: detailMatch ? detailMatch[1].trim() : null,
-      }),
-    });
-    console.log(`[login-check] reportado: loggedIn=${loggedIn}`);
-  } catch (err) {
-    console.error("[login-check] falha ao reportar:", err.message);
-  }
 }
 
 async function processOrder(order) {
@@ -184,10 +142,6 @@ async function processOrder(order) {
 
   const fullPrompt = `use o agente ${order.agent} para: ${order.prompt}`;
   const result = await runClaude(fullPrompt, order.model);
-
-  if (order.agent === "login-check") {
-    await reportShopeeLogin(result.output || "");
-  }
 
   await api(`/api/worker/orders/${order.id}`, {
     method: "PATCH",

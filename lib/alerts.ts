@@ -8,7 +8,6 @@ export type AlertItem = {
 };
 
 const WORKER_OFFLINE_THRESHOLD_MS = 10 * 60 * 1000;
-const LOGIN_KEYWORDS = ["login", "credencial", "sessão expirou", "sessao expirou", "não está logad", "nao esta logad"];
 
 export async function getAlerts() {
   const [failedOrders, latestSnapshot, workerHeartbeat] = await Promise.all([
@@ -20,40 +19,20 @@ export async function getAlerts() {
   const data = latestSnapshot?.data as Record<string, any> | undefined;
   const items: AlertItem[] = [];
 
-  const loginWall = failedOrders.filter((o) =>
-    LOGIN_KEYWORDS.some((k) => (o.result ?? "").toLowerCase().includes(k))
-  );
-  if (loginWall.length > 0) {
-    items.push({
-      id: "login-wall",
-      severity: "critical",
-      title: "Agente caiu em tela de login",
-      detail: `${loginWall.length} ordem(ns) pararam porque a sessão da Shopee não está logada. Logue de novo e rode a ordem de novo.`,
-    });
-  }
-
-  const penalidades: unknown[] = Array.isArray(data?.saude_conta?.penalidades)
-    ? data.saude_conta.penalidades
-    : [];
-  if (penalidades.length > 0) {
-    items.push({
-      id: "penalidades",
-      severity: "critical",
-      title: `${penalidades.length} penalidade(s) na conta`,
-      detail: penalidades.map((p) => String(p)).join("; "),
-    });
-  }
-
-  if (data?.logistica && data.logistica.envio_turbo === false) {
-    items.push({
-      id: "envio-turbo",
-      severity: "critical",
-      title: "Envio Turbo bloqueado",
-      detail: "Sem ele a loja sai do Frete Grátis e some da busca. Prioridade máxima segundo o CLAUDE.md.",
-    });
-  }
-
   const produtos: any[] = Array.isArray(data?.produtos) ? data.produtos : [];
+  const suspeitos = produtos.filter((p) => p?.nome_suspeito === true);
+  if (suspeitos.length > 0) {
+    items.push({
+      id: "produtos-suspeitos",
+      severity: "warning",
+      title: `${suspeitos.length} produto(s) com nome de teste no site`,
+      detail: suspeitos
+        .map((p) => p?.nome)
+        .filter(Boolean)
+        .join(", "),
+    });
+  }
+
   const semEstoque = produtos.filter((p) => p?.estoque === 0);
   if (semEstoque.length > 0) {
     items.push({
@@ -82,7 +61,5 @@ export async function getAlerts() {
     });
   }
 
-  const outrosFalhados = failedOrders.filter((o) => !loginWall.includes(o));
-
-  return { items, failedOrders, outrosFalhados, semEstoque, penalidades };
+  return { items, failedOrders, outrosFalhados: failedOrders, semEstoque };
 }
